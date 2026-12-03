@@ -4,11 +4,13 @@ Licenciatura en Ciencia de Datos — Universidad del Gran Rosario (V.CLCD.EL1) S
 Grupo 54
 Carla Carrizo
 Julian Sobrino
+
 Instrucciones
 git clone https://github.com/sobrinojulian/book_manager
 cd .\book_manager\
 $env:PYTHONPATH = "src"
 python -m book_manager.main
+
 Sprint 1
 Introducción y Contexto del problema
 Una librería con venta al público necesita modernizar su sistema de gestión de inventario de libros. Debido a la fluctuación en los costos de importación de material bibliográfico, el sistema debe gestionar precios en diferentes monedas y seguir de cerca la cotización del dólar para actualizar sus valores en tiempo real.
@@ -18,7 +20,6 @@ El objetivo es desarrollar una aplicación de consola (CLI) robusta en Python qu
 Descripción de las Entidades
 
 Para cumplir con el requerimiento, se han identificado las siguientes entidades:
-
 Libro: representa cada título del catálogo de la librería (isbn, título, autor, editorial, género, etc.).
 Genero: categoría literaria a la que pertenece un libro (novela, ensayo, infantil, técnico, etc.).
 Editorial: proveedor/distribuidora que provee los libros a la librería.
@@ -27,11 +28,11 @@ TipoCotizacion: los distintos tipos de cotización del dólar (Oficial, Blue, ME
 Precio: valor monetario asociado a un libro en una moneda determinada.
 Stock: cantidad disponible de cada libro.
 Cotizacion: registro histórico de las cotizaciones por tipo y fecha.
+
 Ejercicio 01
 Puntos: 1
 
 Inicialización y configuración de la herramienta de versionado. Vamos a trabajar sobre la rama llamada "Sprint_1".
-
 La estructura de directorios es:
 
 book_manager/
@@ -53,21 +54,21 @@ book_manager/
 ├── CHANGELOG.md
 ├── README.md
 └── requirements.txt
+
+
+
 Ejercicio 02
 Puntos: 2
-
 Definir la/s clase/s entidad necesarias para el uso del sistema (Libro, Genero, Editorial, Moneda, TipoCotizacion, Precio, Stock, CotizacionDolar). Se debe representar todo con objetos y se deben aplicar las facilidades que nos permiten una mejor programación. Se debe aplicar la encapsulación.
 
 Archivo/s de trabajo:
-
 book_manager/entities/entities.py
+
 Ejercicio 03
 Puntos: 2
 
 Definir la/s clase/s responsables de la persistencia de datos.
-
 Todas las clases deben tener su propio CRUD (Create/Read/Update/Delete o Alta/Lectura/Modificación/Borrado).
-
 Archivo/s de trabajo:
 
 book_manager/repositories/repositories.py
@@ -271,6 +272,8 @@ class IRepositorioCotizacionDolar(abc.ABC):
         bool: True si la cotización fue eliminada, False si no se encontró.
     """
     pass
+
+    
 Ejercicio 04
 Puntos: 2
 
@@ -279,9 +282,10 @@ Definir la/s clase/s responsables de la lógica que se debe aplicar a cada opera
 Archivo/s de trabajo:
 
 book_manager/services/services.py
+
+
 Ejercicio 05
 Puntos: 1
-
 Crear archivos para la importación de datos, escribirlos dentro de la carpeta migrations/csv.
 
 Cada clase debe tener un mínimo de 10 registros.
@@ -289,17 +293,19 @@ Cada clase debe tener un mínimo de 10 registros.
 Archivo/s de trabajo:
 
 book_manager/preload_data/preload_data.py
+
+
 Ejercicio 06
 Puntos: 1
-
 Armar las interfaces gráficas del sistema, estas deben operar con los CRUD de cada clase.
 
 Archivo/s de trabajo:
 
 book_manager/ui/console.py
+
+
 Ejercicio 07
 Puntos: 1
-
 Crear el archivo main.py que se encarga de ejecutar el sistema.
 
 Archivo/s de trabajo:
@@ -355,22 +361,24 @@ book_manager/
 ├── CHANGELOG.md
 ├── README.md
 └── requirements.txt
+
 Ejercicio 02
 Puntos: 1
-
 Crear una clase ConexionDB que maneje la conexión usando SQLAlchemy.
 
 Archivo/s de trabajo:
 
 book_manager/database/connection.py
 Ejercicio 03
-Puntos: 1
 
+Puntos: 1
 Crear un context manager para manejar las transacciones a la base de datos.
 
 Archivo/s de trabajo:
 
 book_manager/database/connection.py
+
+
 Ejercicio 04
 Puntos: 1
 
@@ -379,6 +387,7 @@ Crear las tablas del sistema con sus tipos de datos y relaciones.
 Archivo/s de trabajo:
 
 book_manager/models/models.py
+
 Ejercicio 05
 Puntos: 1
 
@@ -403,6 +412,7 @@ def migrar_datos(carpeta_csvs: str, carpeta_sqls: str):
       carpeta_sqls (str): Carpeta donde se deben guardar los archivos sql generados.
   """
   pass
+  
 Ejercicio 06
 Puntos: 2
 
@@ -411,6 +421,7 @@ Realizar la modificaciones necesarias para que todo el sistema utilice base de d
 Archivo/s de trabajo:
 
 book_manager/repositories/repositories.py
+
 Ejercicio 07
 Puntos: 2
 
@@ -424,6 +435,7 @@ Crear una función obtener_cotizaciones dentro del servicio ServicioCotizacionDo
 Archivo/s de trabajo:
 
 book_manager/services/services.py
+
 Ejercicio 08
 Puntos: 1
 
