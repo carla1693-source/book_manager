@@ -27,4 +27,3 @@ class ConexionDB:
 
     def cerrar(self):
         self.engine.dispose()
-
